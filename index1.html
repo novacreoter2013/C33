@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlassCart Pro</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(#00d2ff, #9d50bb);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+        .b2 { bottom: -10%; right: -10%; background: #ff4757; animation-delay: -5s; }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(10%, 10%); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 30px;
+            width: 380px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            color: white;
+        }
+
+        h2 { margin-top: 0; font-weight: 300; letter-spacing: 1px; }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #00d2ff; background: rgba(255,255,255,0.15); }
+
+        #addBtn {
+            background: #00d2ff;
+            border: none;
+            padding: 0 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #addBtn:hover { transform: scale(1.1); box-shadow: 0 0 15px #00d2ff; }
+
+        ul { 
+            list-style: none; 
+            padding: 0; 
+            max-height: 250px; 
+            overflow-y: auto; 
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+        }
+
+        ul::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ul::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ul::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ul::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .item {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+            transition: 0.3s;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .item:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .del-btn {
+            background: transparent;
+            color: #ff4757;
+            border: 1.5px solid #ff4757;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .del-btn:hover {
+            background: #ff4757;
+            color: white;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .clear-btn {
+            width: 100%;
+            background: transparent;
+            color: rgba(255,255,255,0.4);
+            border: 1px dashed rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .clear-btn:hover {
+            color: #ff4757;
+            border-color: #ff4757;
+            background: rgba(255, 71, 87, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob"></div>
+    <div class="blob b2"></div>
+
+    <div class="glass-card">
+        <h2>Smart<b>List</b></h2>
+        <div class="input-group">
+            <input type="text" id="userInput" placeholder="What do you need?">
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="list"></ul>
+
+        <button class="clear-btn" onclick="document.getElementById('list').innerHTML = ''">
+            Clear All
+        </button>
+    </div>
+
+    <script>
+        const input = document.getElementById('userInput');
+        const btn = document.getElementById('addBtn');
+        const list = document.getElementById('list');
+
+        function createItem() {
+            if (input.value !== "") {
+                const li = document.createElement('li');
+                li.className = 'item';
+                li.innerHTML = `<span>${input.value}</span><button class="del-btn">✕</button>`;
+                
+                li.querySelector('.del-btn').onclick = function() {
+                    li.remove();
+                };
+
+                list.appendChild(li);
+                input.value = "";
+            }
+        }
+
+        btn.onclick = createItem;
+
+        input.onkeydown = function(e) {
+            if (e.key === "Enter") {
+                createItem();
+            }
+        };
+    </script>
+</body>
+</html>
